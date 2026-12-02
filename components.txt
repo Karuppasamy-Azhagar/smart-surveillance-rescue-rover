@@ -1,0 +1,15 @@
+Components identified from the supplied firmware:
+- AI-Thinker ESP32-CAM
+- Arduino Nano
+- L298N motor driver
+- DC geared motors / rover chassis
+- DHT11 temperature and humidity sensor
+- MQ-6 gas sensor module
+- MPU6050 IMU module
+- Two wheel encoder channels/modules
+- Two camera pan/tilt servo motors
+- Bidirectional I2C logic-level shifter
+- Regulated power supplies/battery appropriate to each module
+- Jumper wires and common ground wiring
+
+Not present in these two firmware files: GPS, ultrasonic sensor, battery-voltage sensor, microSD recording.
