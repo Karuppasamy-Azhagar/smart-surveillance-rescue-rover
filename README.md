@@ -69,7 +69,7 @@ Refer to the actual firmware pin definitions and your physical wiring before ass
 
 ## Project Author
 
-Karuppasamy Azhagar — Electronics and Communication Engineering graduate.
+Karuppasamy Azhagar — Second-Year B.E. Electronics and Communication Engineering Student.
 
 ## Source-Code GPIO Pin Mapping
 
@@ -104,6 +104,12 @@ These assignments are extracted from the two firmware files in this repository. 
 
 **Electrical note:** Arduino Nano uses 5V logic and ESP32-CAM GPIO uses 3.3V logic. The source documentation specifies a bidirectional I²C level shifter between the boards and a shared ground. Motor and servo supplies must be appropriately rated and must not be drawn from GPIO pins.
 
+## Circuit Diagram
+
+![Smart surveillance and rescue rover circuit diagram](circuit-diagram.png)
+
+[Open circuit diagram](circuit-diagram.png)
+
 ## Real-Time Working Images
 
-![Smart surveillance and rescue rover hardware photo](WhatsApp%20Image%202026-12-04%20at%2011.11.30%20PM.jpeg)
+![Smart surveillance and rescue rover real-time working image](REAL%20TIME%20IMAGES%20(1).jpeg)
