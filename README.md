@@ -69,7 +69,7 @@ Refer to the actual firmware pin definitions and your physical wiring before ass
 
 ## Project Author
 
-Karuppasamy Azhagar — Second-Year Electronics and Communication Engineering student.
+Karuppasamy Azhagar — Electronics and Communication Engineering graduate.
 
 ## Source-Code GPIO Pin Mapping
 
