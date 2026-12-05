@@ -70,3 +70,40 @@ Refer to the actual firmware pin definitions and your physical wiring before ass
 ## Project Author
 
 Karuppasamy Azhagar — Second-Year Electronics and Communication Engineering student.
+
+## Source-Code GPIO Pin Mapping
+
+These assignments are extracted from the two firmware files in this repository. They are the code's pin definitions; check the exact board variants and physical wiring before powering the rover.
+
+### ESP32-CAM (AI-Thinker) — camera and dashboard
+
+| Function | GPIO |
+|---|---:|
+| Camera PWDN / RESET | 32 / -1 |
+| Camera XCLK | 0 |
+| Camera SIOD / SIOC | 26 / 27 |
+| Camera Y9 / Y8 / Y7 / Y6 | 35 / 34 / 39 / 36 |
+| Camera Y5 / Y4 / Y3 / Y2 | 21 / 19 / 18 / 5 |
+| Camera VSYNC / HREF / PCLK | 25 / 23 / 22 |
+| Camera pan servo | 12 |
+| Camera tilt servo | 13 |
+| I²C SDA to Nano level shifter | 14 |
+| I²C SCL to Nano level shifter | 15 |
+| Nano I²C address | `0x12` |
+
+### Arduino Nano — sensor and motor controller
+
+| Function | Nano pin |
+|---|---:|
+| DHT11 data | D2 |
+| L298N IN4 / ENA / ENB / IN1 / IN2 / IN3 | D4 / D5 / D6 / D7 / D8 / D9 |
+| MQ-6 analog output | A0 |
+| Left / right encoder signal | A2 / A3 |
+| I²C SDA / SCL | A4 / A5 |
+| I²C address | `0x12` |
+
+**Electrical note:** Arduino Nano uses 5V logic and ESP32-CAM GPIO uses 3.3V logic. The source documentation specifies a bidirectional I²C level shifter between the boards and a shared ground. Motor and servo supplies must be appropriately rated and must not be drawn from GPIO pins.
+
+## Real-Time Working Images
+
+![Smart surveillance and rescue rover hardware photo](WhatsApp%20Image%202026-12-04%20at%2011.11.30%20PM.jpeg)
