@@ -1,86 +1,72 @@
-# Smart Surveillance and Rescue Rover (KPR)
+# IoT-Based Smart Surveillance and Rescue Rover
 
-## Project overview
-A two-controller rover project. The ESP32-CAM provides the Wi-Fi access point,
-web dashboard, live camera image, camera pan/tilt controls and an I2C gateway.
-The Arduino Nano reads the listed sensors, drives the L298N motor controller,
-counts wheel encoder pulses and returns telemetry to the ESP32-CAM.
+A two-controller rover prototype that combines an ESP32-CAM camera and Wi-Fi dashboard with an Arduino Nano for sensor acquisition, motor control and telemetry. The two boards have separate responsibilities and exchange data over an I²C connection.
 
-## Controllers and responsibilities
+## System Architecture
 
-### ESP32-CAM (AI-Thinker)
-- Wi-Fi AP and browser dashboard
-- Camera capture and `/camera` image endpoint
-- Pan/tilt servo control on GPIO12 and GPIO13
-- I2C master connection to Nano on GPIO14 (SDA) and GPIO15 (SCL)
-- Sends F/B/L/R/S motor commands to Nano
+### ESP32-CAM – Camera and Dashboard
 
-### Arduino Nano
-- DHT11 temperature and humidity
-- MQ-6 raw gas sensor reading
-- MPU6050 acceleration/gyro and calculated pitch/roll
-- Left and right wheel encoder pulse counts
-- L298N motor control
-- I2C slave address `0x12`
-- Telemetry sent as ASCII in 28-byte chunks
+- Creates the Wi-Fi access point and serves the browser dashboard.
+- Captures camera images through the camera endpoint.
+- Provides camera pan/tilt servo control.
+- Acts as the I²C master for communication with the Arduino Nano.
+- Sends movement commands to the Nano.
 
-## Files
-- `ROVER_MASTER_ESP32CAM.ino` — ESP32-CAM dashboard, camera and I2C master
-- `ROVER_MASTER_NANO.ino` — Nano sensor and motor controller
-- `README.md` — project documentation
-- `components.txt` — components identified from the firmware
-- `wiring_reference.txt` — pin-level wiring reference
+### Arduino Nano – Sensors and Motor Control
 
-## Communication integration
-The Nano firmware uses I2C address `0x12`. The ESP32-CAM requests telemetry
-chunks by writing chunk indexes `0..11`, then reads up to 28 bytes per chunk.
-Motor commands are sent as `0xFF` followed by one ASCII command character:
-`F`, `B`, `L`, `R`, or `S`.
+- Reads DHT11 temperature and humidity.
+- Reads the MQ-6 analog gas-sensor output.
+- Reads MPU6050 motion data and calculates pitch/roll.
+- Counts left and right wheel encoder pulses.
+- Controls the L298N motor driver.
+- Responds as I²C slave at address `0x12`.
 
-The ESP32-CAM code in this repository has been adapted to read this chunked
-ASCII format. The previous ESP32-CAM draft expected a 20-byte binary structure,
-which did not match the uploaded Nano firmware.
+## Main Features
 
-## Hardware connections
-See `wiring_reference.txt`. Use a bidirectional I2C logic-level shifter between
-the 5V Nano I2C bus and the 3.3V ESP32-CAM I2C pins. Connect grounds together.
-Do not connect the Nano's 5V I2C signals directly to ESP32-CAM GPIO pins.
+- Browser-based Wi-Fi dashboard.
+- Camera image viewing through ESP32-CAM.
+- Remote rover movement commands.
+- Pan/tilt camera positioning.
+- Temperature and humidity monitoring.
+- Raw gas-sensor reading display.
+- IMU-based motion and orientation readings.
+- Wheel encoder pulse telemetry.
 
-## Required libraries / packages
-### Arduino Nano
-- DHT sensor library
-- Adafruit MPU6050
-- Adafruit Unified Sensor
-- Wire (Arduino core)
+## Repository Files
 
-### ESP32-CAM
-- ESP32 Arduino board package with camera support
-- ESP32Servo
-- Wire, WiFi, WebServer (ESP32 core)
+- `ROVER_MASTER_ESP32CAM.ino` — ESP32-CAM camera, dashboard and I²C master firmware.
+- `ROVER_MASTER_NANO.ino` — Arduino Nano sensor and motor-control firmware.
+- `components.txt` — component inventory.
+- `README.md` — project documentation.
 
-## Important scope notes
-- This firmware version has no ultrasonic sensor, obstacle detection, scanning
-  servo, GPS, or battery-voltage telemetry.
-- The ESP32-CAM dashboard may contain display labels for future features; only
-  values actually sent by the Nano firmware should be treated as live data.
-- MQ-6 output is a raw ADC reading, not calibrated gas concentration in ppm.
-- Encoder values are pulse counts, not distance or speed until calibrated.
-- The Nano code's encoder pins A2/A3 and analog MQ-6 pin A0 are as declared in
-  the source. Check the actual sensor/module wiring before powering on.
-- The Nano sketch uses a 700 ms motor-command timeout. Keep sending hold
-  commands while a direction is pressed; otherwise the Nano stops the motors.
+## Inter-Board Communication
 
-## Before first power-up
-1. Verify every connection against your physical build and board variant.
-2. Check motor driver and motor supply polarity/current ratings.
-3. Use a level shifter on Nano-to-ESP32 I2C lines.
-4. Power servos from a suitable regulated supply, not an ESP32 GPIO.
-5. Test with wheels lifted and a clear emergency stop/power disconnect.
-6. Compile both sketches with the selected board packages and installed libraries.
+The Nano firmware uses I²C address `0x12`. The ESP32-CAM requests telemetry in indexed chunks and reads up to 28 bytes per chunk. Movement commands are sent using a command prefix followed by one of the ASCII direction characters: `F`, `B`, `L`, `R` or `S`.
 
-## Project author
-Karuppasamy Azhagar — Electronics and Communication Engineering.
+The ESP32-CAM firmware is adapted to read the chunked ASCII telemetry format produced by the Nano firmware.
 
-## Credits
-List any third-party libraries, example code, or external project sources used
-in the project, with their respective license notices.
+## Hardware and Electrical Notes
+
+Refer to the actual firmware pin definitions and your physical wiring before assembly. The Nano uses 5V logic while ESP32-CAM GPIO is 3.3V logic. Use a suitable bidirectional I²C logic-level shifter between the boards and connect their grounds together. Power servos and motors through appropriately rated supplies and driver circuits, not from microcontroller GPIO pins.
+
+## Scope and Measurement Limitations
+
+- This firmware version does **not** include an ultrasonic sensor, obstacle detection, scanning servo, GPS or battery-voltage telemetry.
+- MQ-6 readings are raw ADC values, not calibrated gas concentration in ppm.
+- Encoder readings are pulse counts; distance and speed require calibration.
+- A dashboard label alone does not confirm that a sensor is connected or functioning.
+- Verify the exact wiring, power supply and board configuration before operation.
+
+## Setup and Testing
+
+1. Open each firmware file with the appropriate board selected in Arduino IDE.
+2. Install the libraries required by the corresponding sketch.
+3. Check the ESP32-CAM and Nano pin mappings against the physical build.
+4. Verify the I²C level shifter and common ground.
+5. Upload the Nano and ESP32-CAM firmware to their respective boards.
+6. Test camera, sensor readings, communication and motor control separately.
+7. Test motor movement with the wheels lifted and a power disconnect available.
+
+## Project Author
+
+Karuppasamy Azhagar — Second-Year Electronics and Communication Engineering student.
