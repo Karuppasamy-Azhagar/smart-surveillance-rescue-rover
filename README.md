@@ -70,3 +70,8 @@ Refer to the actual firmware pin definitions and your physical wiring before ass
 ## Project Author
 
 Karuppasamy Azhagar — Second-Year Electronics and Communication Engineering student.
+## Circuit / Communication Diagram
+
+![Smart surveillance rescue rover architecture](circuit/smart-surveillance-rescue-rover-architecture.svg)
+
+[Open architecture diagram](circuit/smart-surveillance-rescue-rover-architecture.svg)
